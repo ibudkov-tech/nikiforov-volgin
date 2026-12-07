@@ -121,6 +121,9 @@ body{
 .toc-list a{font-family:'IM Fell English',serif;font-size:1.155rem;color:var(--ink-light);text-decoration:none;transition:color .2s}
 .toc-list a:hover{color:var(--red)}
 .toc-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;color:var(--frost-light);margin-left:auto;flex-shrink:0;padding-left:16px}
+.toc-audio-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--frost-light);background:none;color:var(--frost);cursor:pointer;flex-shrink:0;margin-left:6px;margin-right:2px;transition:background .2s,color .2s;font-size:.6rem;line-height:1;padding:0 0 0 2px}
+.toc-audio-btn:hover{background:var(--frost);color:#fff}
+.toc-audio-btn.playing{background:var(--frost-light);border-color:var(--frost-light);color:#fff}
 
 /* ── STORY CARD ── */
 .story-card{
@@ -136,6 +139,19 @@ body{
 .story-number{font-family:'Forum',serif;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--frost-light);margin-bottom:6px}
 .story-title{font-family:'Forum',serif;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:400;color:var(--ink);line-height:1.25;margin-bottom:6px}
 .story-timing{font-family:'IM Fell English',serif;font-style:italic;font-size:.92rem;color:var(--frost)}
+.story-audio-wrap{margin:12px 44px 0;padding:11px 16px;background:rgba(44,74,114,0.04);border:1px solid rgba(200,168,80,0.35);border-radius:2px;display:flex;flex-direction:column;gap:7px}
+.story-audio-label{font-family:'Cormorant Garamond',serif;font-size:.82rem;font-style:italic;color:var(--gold);letter-spacing:.03em}
+.story-audio-label span{color:var(--ink-light);font-style:normal}
+.story-audio-controls{display:flex;align-items:center;gap:12px}
+.story-audio-playbtn{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:none;background:var(--frost);color:#fff;cursor:pointer;flex-shrink:0;font-size:.8rem;transition:background .2s,transform .1s;padding:0 0 0 2px}
+.story-audio-playbtn:hover{background:var(--frost-light)}
+.story-audio-playbtn:active{transform:scale(.95)}
+.story-audio-playbtn.playing{background:var(--frost-light)}
+.story-audio-progress{flex:1;display:flex;flex-direction:column;gap:4px}
+.story-audio-bar{width:100%;height:4px;-webkit-appearance:none;appearance:none;background:rgba(44,74,114,0.15);border-radius:2px;cursor:pointer;outline:none}
+.story-audio-bar::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--frost);cursor:pointer}
+.story-audio-bar::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--frost);cursor:pointer;border:none}
+.story-audio-time{font-family:'Cormorant Garamond',serif;font-size:.78rem;color:var(--ink-light)}
 .story-body{padding:24px 44px 32px;font-size:1.155rem;line-height:1.85;color:var(--ink)}
 .story-body p{margin-bottom:1.1em;text-align:justify;hyphens:auto}
 .story-body p:first-child::first-letter{font-family:'Forum',serif;font-size:3.2em;font-weight:400;float:left;line-height:.8;margin:.05em .08em 0 0;color:var(--frost)}
@@ -189,6 +205,8 @@ body{
   .story-header,.story-body{padding-left:20px;padding-right:20px}
   .toc-section{padding:24px 18px 26px}
   .toc-subtitle{display:none}
+  .story-audio-wrap{margin:12px 20px 0}
+  .toc-audio-btn{width:24px;height:24px;font-size:.65rem}
   .liturgical,.verse-block{margin:.8em .5em}
   .section-nav{font-size:.68rem}
   .section-nav a{padding:4px 7px}
@@ -321,7 +339,7 @@ body{
   <div class="toc-title">Contents</div>
   <ol class="toc-list">
     <li><span class="toc-name-group"><a href="#s1">The Morning Prayer of the Saints</a></span><span class="toc-subtitle">Three saints in the blizzard-swept field</span></li>
-    <li><span class="toc-name-group"><a href="#s2">The Silver Blizzard</a></span><span class="toc-subtitle">Christmas Eve</span></li>
+    <li><span class="toc-name-group"><a href="#s2">The Silver Blizzard</a><button class="toc-audio-btn" onclick="tocPlay(this,'audio/THE_SILVER_BLIZZARD.mp3')" title="Listen">▶</button></span><span class="toc-subtitle">Christmas Eve</span></li>
     <li><span class="toc-name-group"><a href="#s3">Theophany</a></span><span class="toc-subtitle">The Great Blessing of the Waters</span></li>
   </ol>
 </nav>
@@ -383,6 +401,17 @@ body{
 <div class="story-header">
   <div class="story-number">Story Two</div>
   <h2 class="story-title">The Silver Blizzard<span class="fn-ref" style="font-size:.5em">1<span class="fn-tooltip">"The Silver Blizzard" is a poetic masterpiece that captures the essence of a Russian Christmas. Through the use of rich sensory imagery, a charming child's narrative voice, and profound religious feeling, Nikiforov-Volgin creates a world where the divine touches the everyday. The story isn't just about the holiday; it's about the consciousness of a child for whom the boundary between the spiritual and the physical is wonderfully blurred, making the entire world — from the frost on the window to a star in the sky — a part of the Christmas miracle.</span></span></h2>
+</div>
+<div class="story-audio-wrap" id="player-s2">
+  <div class="story-audio-label">Audio version · <span>read by Fr. Joseph Gleason, musical concept by Ekaterina Krasnobaeva</span></div>
+  <div class="story-audio-controls">
+    <button class="story-audio-playbtn" onclick="storyPlay(this,'s2')" id="playbtn-s2" title="Play">▶</button>
+    <div class="story-audio-progress">
+      <input class="story-audio-bar" type="range" min="0" max="100" value="0" id="bar-s2" oninput="storySeek('s2',this.value)">
+      <span class="story-audio-time" id="time-s2">0:00 / 0:00</span>
+    </div>
+  </div>
+  <audio id="aud-s2" src="audio/THE_SILVER_BLIZZARD.mp3" preload="none"></audio>
 </div>
 <div class="story-body">
 
@@ -662,6 +691,91 @@ document.querySelectorAll('.fn-ref').forEach(ref=>{
   }
   ref.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(num,text);}});
 });
+
+// ═════════════════════ Audio playback ═════════════════════
+let tocAudio = null, tocBtn = null;
+
+function tocPlay(btn, src) {
+  if (tocAudio && tocBtn && tocBtn !== btn) {
+    tocAudio.pause(); tocAudio.currentTime = 0;
+    tocBtn.textContent = '▶'; tocBtn.classList.remove('playing');
+  }
+  if (!tocAudio || tocBtn !== btn) {
+    tocAudio = new Audio(src); tocBtn = btn;
+    tocAudio.addEventListener('ended', () => { btn.textContent = '▶'; btn.classList.remove('playing'); });
+  }
+  if (tocAudio.paused) {
+    if (currentStory) pauseStory(currentStory);
+    tocAudio.play();
+    btn.textContent = '⏸'; btn.classList.add('playing');
+  } else {
+    tocAudio.pause();
+    btn.textContent = '▶'; btn.classList.remove('playing');
+  }
+}
+
+// ── Story full player ──
+let currentStory = null;
+const storyAudios = {};
+
+function getAud(sid) {
+  if (!storyAudios[sid]) {
+    const el = document.getElementById('aud-' + sid);
+    storyAudios[sid] = el;
+    el.addEventListener('timeupdate', () => updateBar(sid));
+    el.addEventListener('ended', () => {
+      document.getElementById('playbtn-' + sid).textContent = '▶';
+      document.getElementById('playbtn-' + sid).classList.remove('playing');
+      currentStory = null;
+    });
+    el.addEventListener('loadedmetadata', () => updateBar(sid));
+  }
+  return storyAudios[sid];
+}
+
+function pauseStory(sid) {
+  const aud = getAud(sid);
+  aud.pause();
+  const btn = document.getElementById('playbtn-' + sid);
+  if (btn) { btn.textContent = '▶'; btn.classList.remove('playing'); }
+}
+
+function storyPlay(btn, sid) {
+  if (tocAudio && !tocAudio.paused) {
+    tocAudio.pause(); tocAudio.currentTime = 0;
+    if (tocBtn) { tocBtn.textContent = '▶'; tocBtn.classList.remove('playing'); }
+  }
+  if (currentStory && currentStory !== sid) pauseStory(currentStory);
+  const aud = getAud(sid);
+  if (aud.paused) {
+    aud.play();
+    btn.textContent = '⏸'; btn.classList.add('playing');
+    currentStory = sid;
+  } else {
+    aud.pause();
+    btn.textContent = '▶'; btn.classList.remove('playing');
+    currentStory = null;
+  }
+}
+
+function storySeek(sid, val) {
+  const aud = getAud(sid);
+  if (aud.duration) aud.currentTime = aud.duration * val / 100;
+}
+
+function updateBar(sid) {
+  const aud = getAud(sid);
+  const bar = document.getElementById('bar-' + sid);
+  const time = document.getElementById('time-' + sid);
+  if (bar && aud.duration) bar.value = (aud.currentTime / aud.duration) * 100;
+  if (time) time.textContent = fmt(aud.currentTime) + ' / ' + fmt(aud.duration);
+}
+
+function fmt(s) {
+  if (!s || isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
 
 // ═════════════════════ Mobile section-nav ═════════════════════
 function toggleSectionNav(btn) {
